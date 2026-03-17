@@ -1,0 +1,17 @@
+# Generated artifacts
+dashboard/index.html
+
+# Logs
+dashboard/scan.log
+dashboard/launchd-stdout.log
+dashboard/launchd-stderr.log
+
+# OS
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Claude local settings
+.claude/

@@ -1,0 +1,244 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-03-11",
+  "tiers": {
+    "1_registries": [
+      {
+        "name": "Smithery.ai",
+        "url": "https://smithery.ai",
+        "type": "mcp_marketplace",
+        "method": "web_fetch",
+        "scan_paths": ["/trending", "/new", "/servers"],
+        "notes": "Largest MCP marketplace. Mostly indie builders."
+      },
+      {
+        "name": "Glama.ai",
+        "url": "https://glama.ai/mcp/servers",
+        "type": "mcp_directory",
+        "method": "web_fetch",
+        "notes": "Alternative MCP directory, different builder community."
+      },
+      {
+        "name": "mcp.so",
+        "url": "https://mcp.so",
+        "type": "mcp_directory",
+        "method": "web_fetch",
+        "notes": "Community-run MCP directory. Catches tools Smithery misses."
+      },
+      {
+        "name": "npm",
+        "url": "https://www.npmjs.com",
+        "type": "package_registry",
+        "method": "web_search",
+        "search_queries": [
+          "mcp-server-",
+          "@modelcontextprotocol",
+          "claude-code-skill",
+          "claude-mcp"
+        ],
+        "notes": "JS/TS MCP servers and Claude tools."
+      },
+      {
+        "name": "PyPI",
+        "url": "https://pypi.org",
+        "type": "package_registry",
+        "method": "web_search",
+        "search_queries": [
+          "mcp-server",
+          "claude-mcp",
+          "model-context-protocol"
+        ],
+        "notes": "Python MCP servers and Claude tools."
+      }
+    ],
+    "2_github": [
+      {
+        "name": "GitHub Topic: mcp-server",
+        "method": "gh_cli",
+        "command": "gh search repos --topic=mcp-server --sort=stars --limit=30",
+        "notes": "Core MCP server topic. Broadest coverage."
+      },
+      {
+        "name": "GitHub Topic: claude-code",
+        "method": "gh_cli",
+        "command": "gh search repos --topic=claude-code --sort=stars --limit=20",
+        "notes": "Claude Code specific tools and skills."
+      },
+      {
+        "name": "GitHub Topic: model-context-protocol",
+        "method": "gh_cli",
+        "command": "gh search repos --topic=model-context-protocol --sort=stars --limit=20",
+        "notes": "Broader MCP ecosystem."
+      },
+      {
+        "name": "GitHub Search: recent MCP servers",
+        "method": "gh_cli",
+        "command": "gh search repos 'mcp server' --sort=updated --limit=20",
+        "notes": "Catches newly created/updated repos."
+      },
+      {
+        "name": "GitHub Search: claude skills",
+        "method": "gh_cli",
+        "command": "gh search repos 'claude skill OR claude-code skill OR .claude commands' --sort=updated --limit=20",
+        "notes": "Community-built Claude Code skills and command packs."
+      },
+      {
+        "name": "GitHub Search: cursor rules + ai coding",
+        "method": "gh_cli",
+        "command": "gh search repos 'cursor rules OR windsurf rules OR ai-coding-assistant' --sort=stars --limit=15",
+        "notes": "Cross-pollination from other AI coding tool ecosystems."
+      },
+      {
+        "name": "awesome-mcp-servers",
+        "method": "web_fetch",
+        "url": "https://github.com/punkpeye/awesome-mcp-servers",
+        "notes": "Curated community list. Quality-filtered by maintainers."
+      },
+      {
+        "name": "awesome-claude",
+        "method": "web_fetch",
+        "url": "https://github.com/saharmor/awesome-claude",
+        "notes": "Claude-specific community tools and resources."
+      },
+      {
+        "name": "awesome-ai-tools",
+        "method": "web_fetch",
+        "url": "https://github.com/mahseema/awesome-ai-tools",
+        "notes": "Broader AI tools list. Check for new Claude-compatible entries."
+      }
+    ],
+    "3_community": [
+      {
+        "name": "Reddit r/ClaudeAI",
+        "method": "web_search",
+        "query_template": "site:reddit.com/r/ClaudeAI (MCP OR skill OR tool OR plugin) after:{last_scan_date}",
+        "notes": "Primary Claude community. 'I built this' posts."
+      },
+      {
+        "name": "Reddit r/LocalLLaMA",
+        "method": "web_search",
+        "query_template": "site:reddit.com/r/LocalLLaMA (MCP server OR claude tool) after:{last_scan_date}",
+        "notes": "Power users building MCP servers for multiple models."
+      },
+      {
+        "name": "Reddit r/ChatGPTCoding",
+        "method": "web_search",
+        "query_template": "site:reddit.com/r/ChatGPTCoding (MCP OR claude code OR ai coding tool) after:{last_scan_date}",
+        "notes": "AI coding community. Cross-platform tool announcements."
+      },
+      {
+        "name": "X/Twitter",
+        "method": "web_search",
+        "query_template": "site:x.com (#claudecode OR #mcp OR 'mcp server' OR 'claude skill') after:{last_scan_date}",
+        "notes": "Builder launch announcements. #buildinpublic crowd."
+      },
+      {
+        "name": "Product Hunt",
+        "method": "web_search",
+        "query_template": "site:producthunt.com (MCP OR 'claude code' OR 'AI coding tool') after:{last_scan_date}",
+        "notes": "Polished launches from startups and indie makers."
+      },
+      {
+        "name": "Dev.to",
+        "method": "web_search",
+        "query_template": "site:dev.to ('MCP server' OR 'claude code' OR 'claude skill') after:{last_scan_date}",
+        "notes": "Builder tutorials and how-tos. Source code included."
+      },
+      {
+        "name": "Hashnode",
+        "method": "web_search",
+        "query_template": "site:hashnode.dev ('MCP server' OR 'claude code' OR 'model context protocol') after:{last_scan_date}",
+        "notes": "Technical deep-dives from builders."
+      },
+      {
+        "name": "YouTube",
+        "method": "web_search",
+        "query_template": "site:youtube.com ('claude code' OR 'MCP server' OR 'claude skill') after:{last_scan_date}",
+        "notes": "Video tutorials and demos. Good for evaluating UI/UX of tools."
+      },
+      {
+        "name": "Hacker News",
+        "method": "web_search",
+        "query_template": "site:news.ycombinator.com (MCP OR 'claude code' OR 'model context protocol') after:{last_scan_date}",
+        "notes": "High-signal technical discussions. Quality comments."
+      },
+      {
+        "name": "Anthropic Blog",
+        "method": "web_fetch",
+        "url": "https://www.anthropic.com/blog",
+        "notes": "Official announcements. New capabilities, API changes."
+      },
+      {
+        "name": "Claude Code Changelog",
+        "method": "web_search",
+        "query_template": "anthropic claude code changelog OR release notes after:{last_scan_date}",
+        "notes": "Official updates that unlock new skill possibilities."
+      },
+      {
+        "name": "Discord: Claude",
+        "method": "web_search",
+        "query_template": "site:discord.com claude (MCP OR skill OR tool) after:{last_scan_date}",
+        "notes": "Early signals. Builders share WIPs here before GitHub."
+      }
+    ],
+    "4_local_baseline": [
+      {
+        "name": "goose-skills index",
+        "method": "file_read",
+        "path": "goose-skills/skills-index.json",
+        "notes": "41 capabilities, 18 composites already cataloged. Avoid duplicates."
+      },
+      {
+        "name": "Installed MCPs",
+        "method": "file_read",
+        "path": "~/.claude/",
+        "notes": "Check currently installed MCP servers and skills."
+      },
+      {
+        "name": "Current skill-scout watchlist",
+        "method": "file_read",
+        "path": "skills/skill-scout/watchlist.json",
+        "notes": "Avoid re-scanning items already tracked."
+      }
+    ]
+  },
+  "keyword_clusters": {
+    "claude_ecosystem": [
+      "claude skill", "claude code skill", "claude mcp", "claude agent",
+      "claude hook", "claude slash command", "CLAUDE.md", ".claude/commands",
+      "claude code tips", "claude code workflow", "claude custom skill"
+    ],
+    "mcp_universal": [
+      "mcp server", "model context protocol", "mcp tool", "mcp resource",
+      "mcp-server-*", "@modelcontextprotocol", "mcp client", "mcp gateway",
+      "mcp plugin", "mcp connector", "mcp integration", "mcp bridge",
+      "stdio mcp", "sse mcp"
+    ],
+    "ai_coding_tools": [
+      "ai coding assistant", "cursor rules", "windsurf rules", "codex cli",
+      "copilot extension", "aider", "cline plugin", "continue.dev",
+      "ai dev tools", "ai pair programming", "vscode ai extension",
+      "ai terminal tool", "ai shell", "ai code review"
+    ],
+    "prompt_engineering": [
+      "system prompt", "prompt template", "prompt chain", "mega prompt",
+      "prompt framework", "custom instructions", "prompt library",
+      "prompt pattern", "chain of thought template", "few-shot template",
+      "persona prompt"
+    ],
+    "automation_agents": [
+      "ai agent", "ai workflow", "agent framework", "tool use",
+      "function calling", "agentic", "multi-agent", "orchestration",
+      "n8n ai", "make.com ai", "zapier ai", "ai pipeline",
+      "agent sdk", "agent loop", "computer use", "browser agent", "web agent"
+    ],
+    "your_domains": [
+      "marketing ai", "content engine", "social media automation",
+      "lead gen ai", "copywriting ai", "newsletter automation",
+      "obsidian plugin ai", "knowledge graph", "PKM ai", "seo ai",
+      "ad copy generator", "linkedin automation", "twitter bot ai",
+      "email marketing ai", "funnel builder ai", "landing page ai",
+      "scraping ai", "research assistant ai", "competitive intelligence ai"
+    ]
+  }
+}
